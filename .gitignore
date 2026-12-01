@@ -1,0 +1,23 @@
+# Terraform local files. Commit generated .terraform.lock.hcl after terraform init.
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfplan
+**/crash.log
+**/*.tfvars
+!**/*.tfvars.example
+
+# Editor/OS/build artifacts.
+.DS_Store
+.idea/
+.vscode/
+pokedex
+pokemon-mvp
+coverage.out
+
+# Local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key

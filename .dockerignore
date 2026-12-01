@@ -1,0 +1,8 @@
+.git
+.github
+infra
+*.md
+*_test.go
+*.tfstate*
+.terraform
+.DS_Store

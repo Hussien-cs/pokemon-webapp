@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10253b">
+  <meta name="description" content="Explore Pokémon artwork, types, and base stats by Pokédex number.">
+  <title>Pokédex Lab · Pokémon Explorer</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="logo-lockup">
+        <span class="pokeball-logo" aria-hidden="true"><span></span></span>
+        <div>
+          <span class="brand-name">POKÉDEX <span>LAB</span></span>
+          <span class="brand-caption">FIELD GUIDE / VERSION 01</span>
+        </div>
+      </div>
+      <a class="source-link" href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer">Powered by PokéAPI <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="signal-dot"></span> POKÉMON IDENTIFICATION SYSTEM <span class="eyebrow-line"></span> 001—???</div>
+        <h1 id="page-title">Every Pokémon has <em>a story.</em></h1>
+        <p class="intro-copy">Enter a Pokédex number to uncover the creature behind it. Discover its official artwork, elemental type, and battle stats.</p>
+
+        <form id="search-form" class="search-box" novalidate>
+          <label for="pokemon-id">Pokédex number</label>
+          <div class="search-controls">
+            <div class="number-field"><span aria-hidden="true">#</span><input id="pokemon-id" name="id" type="number" min="1" step="1" placeholder="25" value="25" required aria-describedby="search-hint"></div>
+            <button id="search-button" class="search-button" type="submit">Find Pokémon <span aria-hidden="true">↗</span></button>
+          </div>
+          <p id="search-hint" class="input-hint">Try a classic:</p>
+          <div class="quick-picks" aria-label="Suggested Pokémon IDs">
+            <button type="button" data-id="1">#001 <span>Bulbasaur</span></button>
+            <button type="button" data-id="6">#006 <span>Charizard</span></button>
+            <button type="button" data-id="25">#025 <span>Pikachu</span></button>
+            <button type="button" data-id="133">#133 <span>Eevee</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="results" aria-labelledby="results-title">
+        <div class="section-topline"><div><span class="section-kicker">SCAN RESULTS</span><h2 id="results-title">Pokémon profile</h2></div><span id="result-status" class="result-status" aria-live="polite">READY FOR INPUT</span></div>
+        <div id="error-message" class="error-message" role="alert" hidden></div>
+
+        <div id="placeholder" class="empty-state">
+          <div class="empty-orbit" aria-hidden="true"><span class="empty-ball"></span></div>
+          <div class="empty-text"><span class="empty-caption">AWAITING DISCOVERY</span><h3>Who will you find?</h3><p>Type a number and press <strong>Find Pokémon</strong> to reveal a profile.</p></div>
+        </div>
+
+        <article id="pokemon-card" class="pokemon-card" hidden>
+          <div class="art-panel">
+            <div class="art-top"><span class="art-top-label">OFFICIAL ARTWORK</span><span id="art-id" class="art-id"></span></div>
+            <div class="art-halo" aria-hidden="true"></div>
+            <img id="pokemon-image" src="" alt="" width="340" height="340">
+            <div id="image-missing" class="image-missing" hidden>Artwork unavailable</div>
+            <span class="art-bottom-label">DATA: POKÉAPI / SPECIMEN FILE</span>
+          </div>
+          <div class="detail-panel">
+            <div class="detail-top"><span class="detail-caption">SPECIMEN IDENTIFIED</span><span id="pokemon-number" class="pokemon-number"></span></div>
+            <h3 id="pokemon-name"></h3>
+            <div id="pokemon-types" class="types" aria-label="Pokémon types"></div>
+            <p id="pokemon-description" class="pokemon-description"></p>
+            <div class="measurements"><div><span>HEIGHT</span><strong id="pokemon-height"></strong></div><div><span>WEIGHT</span><strong id="pokemon-weight"></strong></div></div>
+            <div class="stats-header"><h4>Base statistics</h4><span>0—255 SCALE</span></div>
+            <div id="pokemon-stats" class="stats"></div>
+          </div>
+        </article>
+      </section>
+    </main>
+    <footer class="footer"><span>BUILT WITH GO + DOCKER + TERRAFORM + NGINX</span><span>Data and illustrations via <a href="https://pokeapi.co/docs/v2" target="_blank" rel="noopener noreferrer">PokéAPI</a></span></footer>
+  </div>
+</body>
+</html>
